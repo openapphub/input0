@@ -33,5 +33,7 @@
 
 - [x] 后端代码接入，`cargo check --lib` 通过（无新增 warning）
 - [x] 单元测试（f32→i16、registry 条目）
-- [ ] 实机跑一次完整流程：Settings 下载 wtlocal 模型 → 切换到 wtlocal → 按住热键说中文 → 文字上屏
+- [x] e2e（ignored 测试，真模型 + TTS 16 kHz wav）通过，文本完全一致
+- [x] 实机跑过完整流程（设置里下载/选择 wtlocal → 热键录音 → 上屏）
+- 性能实测（3.8s 音频，M2）：**debug 构建 `transcribe` 19.2s**（`pnpm tauri dev` 未优化，wtlocal 的量化 GEMM 内核在 debug 下慢 ~100×）；**release 构建 0.198s**（`cargo test --release --lib wtlocal_e2e -- --ignored`）；`new(unpack+load)` 首次 ~2.1s，之后进程内缓存 `Arc<Model>` 不再加载。测速要用 release：`pnpm tauri build --bundles app`（产物 `src-tauri/target/release/bundle/macos/Input0.app`；末尾 updater 私钥报错不影响 .app 生成）。
 - 备注：模型是腾讯资产，下载自官方 CDN；公开再分发有风险，仅本机/个人使用。

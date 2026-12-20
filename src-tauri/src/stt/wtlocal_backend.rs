@@ -99,7 +99,9 @@ mod tests {
         let data_dir = std::env::temp_dir().join(format!("wtlocal_e2e_{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&data_dir);
 
+        let t_new = std::time::Instant::now();
         let backend = super::WtLocalBackend::new(&pack, &data_dir, "wtlocal").expect("backend new");
+        let new_ms = t_new.elapsed().as_millis();
 
         // Minimal WAV reader: find the `data` chunk, 16-bit PCM mono 16 kHz.
         let bytes = std::fs::read(&wav).expect("read wav");
@@ -113,8 +115,13 @@ mod tests {
             .map(|c| i16::from_le_bytes([c[0], c[1]]) as f32 / 32768.0)
             .collect();
 
+        let t_tr = std::time::Instant::now();
         let text = backend.transcribe(&audio, "zh").expect("transcribe");
-        println!("wtlocal e2e text: {text}");
+        let tr_ms = t_tr.elapsed().as_millis();
+        println!(
+            "wtlocal e2e text: {text}\n  new(unpack+load)={new_ms}ms transcribe={tr_ms}ms audio={:.1}s",
+            audio.len() as f32 / 16000.0
+        );
         assert!(!text.is_empty(), "empty transcription");
         assert!(
             text.contains("天气") || text.contains("开会"),
