@@ -14,6 +14,15 @@ fn test_get_model_not_found() {
 }
 
 #[test]
+fn test_wtlocal_model_registered() {
+    let model = registry::get_model("wtlocal").expect("wtlocal model registered");
+    assert_eq!(model.backend, registry::BackendKind::WtLocal);
+    assert_eq!(model.files.len(), 1);
+    assert_eq!(model.files[0].relative_path, "ime_asr_decoder_model.apk");
+    assert_eq!(model.files[0].size_bytes, 102_920_639);
+}
+
+#[test]
 fn test_all_models_have_files() {
     for model in registry::ALL_MODELS {
         assert!(!model.files.is_empty(), "Model {} has no files", model.id);

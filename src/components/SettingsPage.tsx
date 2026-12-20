@@ -1260,7 +1260,7 @@ export function SettingsPage({ onToast, scrollToSection, onScrollComplete }: Set
                           <div className="flex flex-wrap items-center gap-2 mb-1">
                             <span className="font-bold text-[var(--theme-on-surface)]">{sttModel.display_name}</span>
                             <span className={`px-2 py-0.5 rounded text-[10px] font-medium bg-[var(--theme-tag-bg)] text-[var(--theme-tag-text)] border border-[var(--theme-tag-border)]`}>
-                              {sttModel.backend === "whisper" ? "Whisper" : sttModel.backend === "sense_voice" ? "SenseVoice" : sttModel.backend === "paraformer" ? "Paraformer" : sttModel.backend === "moonshine" ? "Moonshine" : sttModel.backend}
+                              {sttModel.backend === "whisper" ? "Whisper" : sttModel.backend === "sense_voice" ? "SenseVoice" : sttModel.backend === "paraformer" ? "Paraformer" : sttModel.backend === "moonshine" ? "Moonshine" : sttModel.backend === "wt_local" ? "WtLocal" : sttModel.backend === "fire_red_asr" ? "FireRedASR" : sttModel.backend === "zipformer_ctc" ? "Zipformer CTC" : sttModel.backend}
                             </span>
                             {sttModel.is_downloaded ? (
                               <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-[var(--theme-tag-bg)] text-[var(--theme-tag-text)] border border-[var(--theme-tag-border)]">

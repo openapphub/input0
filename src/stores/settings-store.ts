@@ -11,7 +11,7 @@ export interface SttModelInfo {
   id: string;
   display_name: string;
   description: string;
-  backend: "whisper" | "sense_voice" | "paraformer" | "moonshine";
+  backend: "whisper" | "sense_voice" | "paraformer" | "moonshine" | "fire_red_asr" | "zipformer_ctc" | "wt_local";
   total_size_bytes: number;
   size_display: string;
   best_for_languages: string[];

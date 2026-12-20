@@ -25,7 +25,7 @@ use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 use crate::models::registry::{self, BackendKind};
 use crate::models::manager as model_manager;
 use crate::pipeline::OverlayGeneration;
-use crate::stt::{SharedTranscriber, whisper_backend::WhisperBackend, sensevoice_backend::SenseVoiceBackend, paraformer_backend::ParaformerBackend, moonshine_backend::MoonshineBackend, fire_red_asr_backend::FireRedAsrBackend, zipformer_ctc_backend::ZipformerCtcBackend};
+use crate::stt::{SharedTranscriber, whisper_backend::WhisperBackend, sensevoice_backend::SenseVoiceBackend, paraformer_backend::ParaformerBackend, moonshine_backend::MoonshineBackend, fire_red_asr_backend::FireRedAsrBackend, zipformer_ctc_backend::ZipformerCtcBackend, wtlocal_backend::WtLocalBackend};
 
 /// Managed state: the raw hotkey string currently registered.
 /// Stores the user-facing format (e.g. "Option+Space" or "Fn") so we can
@@ -439,6 +439,10 @@ fn load_stt_model(transcriber: &SharedTranscriber, model_id: &str) -> Result<(),
         BackendKind::ZipformerCtc => {
             let (model, tokens) = model_manager::zipformer_ctc_model_paths(model_id)?;
             Box::new(ZipformerCtcBackend::new(&model, &tokens, model_id)?)
+        }
+        BackendKind::WtLocal => {
+            let (pack, data_dir) = model_manager::wtlocal_paths(model_id)?;
+            Box::new(WtLocalBackend::new(&pack, &data_dir, model_id)?)
         }
     };
 

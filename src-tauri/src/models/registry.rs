@@ -10,6 +10,7 @@ pub enum BackendKind {
     Moonshine,
     FireRedAsr,
     ZipformerCtc,
+    WtLocal,
 }
 
 /// A single file that must be downloaded for a model.
@@ -235,6 +236,18 @@ const ZIPFORMER_CTC_ZH_FILES: &[ModelFile] = &[
     },
 ];
 
+// ── wtlocal (WeChat IME offline model) ──────────────────────────────────────
+
+/// Official WeChat IME offline ASR pack from Tencent CDN. Downloaded as-is and
+/// unpacked on first load (outer zip contains `ime_asr_decoder_model.zip`, which
+/// holds `*.xnet` + `dict.decoder.utf8.txt`).
+const WT_LOCAL_FILES: &[ModelFile] = &[ModelFile {
+    relative_path: "ime_asr_decoder_model.apk",
+    url: "https://download.z.weixin.qq.com/publish_words/v1/ime_asr_decoder_model/20260710220526250_ime_asr_decoder_model.apk",
+    size_bytes: 102_920_639,
+    sha1: None,
+}];
+
 // ── ALL_MODELS registry ─────────────────────────────────────────────────────
 
 pub static ALL_MODELS: &[ModelInfo] = &[
@@ -375,6 +388,18 @@ pub static ALL_MODELS: &[ModelInfo] = &[
         files: ZIPFORMER_CTC_ZH_FILES,
         best_for_languages: &["zh"],
         recommendation_reason: "中文离线 CTC，新一代 Kaldi 架构，体积适中、推理快",
+    },
+    // --- wtlocal (WeChat IME offline model) ---
+    ModelInfo {
+        id: "wtlocal",
+        display_name: "wtlocal（微信离线）",
+        description: "优点：微信输入法离线模型（卷积 + 40 层 Transformer + CTC，int8，约 1.4 亿参数），体积 98 MB，纯 Rust CPU 推理、流式快，中文口语短句强\n缺点：仅中文（词表含英文 token 可中英混说），模型是腾讯资源包、不再分发，首次使用需从官方 CDN 下载并解包",
+        backend: BackendKind::WtLocal,
+        total_size_bytes: 102_920_639,
+        size_display: "98 MB",
+        files: WT_LOCAL_FILES,
+        best_for_languages: &["zh"],
+        recommendation_reason: "体积小、CPU 流式快，中文短句听写省电",
     },
 ];
 

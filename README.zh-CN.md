@@ -18,7 +18,7 @@ macOS 语音输入工具 — 按住快捷键录音，松开后自动转写、优
 ## 功能特性
 
 - **一键语音输入** — 按住 `Option+Space`（可自定义）录音，松开即自动转写 + 优化 + 粘贴，无需切换窗口。
-- **隐私优先的本地转录** — 六大 AI 引擎（Whisper、SenseVoice、Paraformer、Moonshine、FireRedASR、Zipformer CTC）通过 Metal GPU 完全在你的 Mac 上本地运行，音频数据永不离开设备。
+- **隐私优先的本地转录** — 七大 AI 引擎（Whisper、SenseVoice、Paraformer、Moonshine、FireRedASR、Zipformer CTC、wtlocal）完全在你的 Mac 上本地运行，音频数据永不离开设备。
 - **AI 文本优化** — LLM 自动修正语病、去除口吃和语气词、结构化表达。内置 40+ 技术术语拼音纠错（如"瑞嗯特" → "React"），支持自定义词汇库。
 - **自动粘贴** — 优化后的文本自动粘贴到当前聚焦的输入框 — Slack、微信、VS Code、浏览器，任何 App。
 - **99+ 语言支持** — 6 大引擎、12 个模型，覆盖 99+ 种语言，系统根据你的语言自动推荐最佳模型。
@@ -157,6 +157,7 @@ Input 0 需要以下 macOS 权限才能正常工作，首次启动时会自动�
 | Moonshine Base (EN) | ~274 MB | 英文专用，速度约为 Whisper 的 5 倍 |
 | FireRedASR Large v1 | ~1.74 GB | 中文 ASR SOTA（CER ≈ 2%），追求极致精度 |
 | Zipformer 中文 CTC | ~350 MB | 新一代 Kaldi 架构，中文离线轻量备选 |
+| wtlocal（微信离线） | ~98 MB | 微信输入法离线模型，纯 Rust CPU 推理，中文短句快 |
 
 ## 许可证
 

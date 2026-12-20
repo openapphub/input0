@@ -121,6 +121,14 @@ pub fn zipformer_ctc_model_paths(model_id: &str) -> Result<(PathBuf, PathBuf), A
     Ok((model, tokens))
 }
 
+/// wtlocal: (downloaded .apk pack, unpacked data dir with `*.xnet` + dict).
+pub fn wtlocal_paths(model_id: &str) -> Result<(PathBuf, PathBuf), AppError> {
+    let dir = model_dir(model_id)?;
+    let pack = dir.join("ime_asr_decoder_model.apk");
+    let data = dir.join("wtlocal");
+    Ok((pack, data))
+}
+
 fn build_http_client() -> Result<reqwest::Client, AppError> {
     reqwest::Client::builder()
         .connect_timeout(std::time::Duration::from_secs(CONNECT_TIMEOUT_SECS))

@@ -18,7 +18,7 @@ Local AI transcription → LLM text optimization → auto-paste. Private, fast, 
 ## Features
 
 - **Press & Speak** — Hold `Option+Space` (customizable) to record, release to transcribe + optimize + paste. No window switching needed.
-- **Privacy-First Local STT** — Six AI engines (Whisper, SenseVoice, Paraformer, Moonshine, FireRedASR, Zipformer CTC) run entirely on your Mac via Metal GPU. Audio never leaves your device.
+- **Privacy-First Local STT** — Seven AI engines (Whisper, SenseVoice, Paraformer, Moonshine, FireRedASR, Zipformer CTC, wtlocal) run entirely on your Mac. Audio never leaves your device.
 - **AI-Powered Polish** — LLM auto-corrects grammar, removes filler words, and structures your text. Built-in technical term correction (e.g. phonetic Chinese → "React"), with custom vocabulary support.
 - **Auto-Paste Anywhere** — Optimized text is automatically pasted into your active input field — Slack, WeChat, VS Code, browsers, any app.
 - **99+ Languages** — 6 engines, 12 models, covering 99+ languages. The system recommends the best model based on your language.
@@ -157,6 +157,7 @@ If a model download fails or gets stuck:
 | Moonshine Base (EN) | ~274 MB | English-only, ~5x faster than Whisper |
 | FireRedASR Large v1 | ~1.74 GB | Chinese ASR SOTA (CER ≈ 2%), for maximum accuracy |
 | Zipformer CTC (Chinese) | ~350 MB | Offline Chinese CTC, next-gen Kaldi, lightweight |
+| wtlocal (WeChat offline) | ~98 MB | WeChat IME offline model, pure Rust CPU, fast Chinese short phrases |
 
 ## License
 

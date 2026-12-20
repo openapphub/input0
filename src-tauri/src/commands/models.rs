@@ -95,6 +95,12 @@ pub async fn switch_model(
                 &model, &tokens, &model_id,
             )?)
         }
+        registry::BackendKind::WtLocal => {
+            let (pack, data_dir) = manager::wtlocal_paths(&model_id)?;
+            Box::new(crate::stt::wtlocal_backend::WtLocalBackend::new(
+                &pack, &data_dir, &model_id,
+            )?)
+        }
     };
 
     let mut guard = transcriber
